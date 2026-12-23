@@ -1,7 +1,9 @@
-<!DOCTYPE html><html lang="{{ site.lang }}"><head><meta name="google-site-verification" content="YITaoDRKbRYCKjljcMfRv4Lb_KgOC8aVxVe79Ar4E1s" />
+<!DOCTYPE html><html lang="{{ site.lang }}"><head>
+<meta name="google-site-verification" content="YITaoDRKbRYCKjljcMfRv4Lb_KgOC8aVxVe79Ar4E1s" />
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page_title | escape }} | {{ site.name | escape }}</title><meta name="description" content="{{ site.description | escape }}">
-<link rel="alternate" hreflang="zh-CN" href="{{ zh_url }}"><link rel="alternate" hreflang="en" href="{{ en_url }}">
+<title>{% if page == 'home' %}Computational Connectome Lab (CClab) | {% if language == 'zh' %}深圳大学计算连接组学实验室{% else %}Shenzhen University{% endif %}{% else %}{{ page_title | escape }} | Computational Connectome Lab (CClab){% endif %}</title><meta name="description" content="{{ site.description | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" hreflang="zh-CN" href="https://qionglingli.github.io/{{ zh_url }}"><link rel="alternate" hreflang="en" href="https://qionglingli.github.io/{{ en_url }}">
 <link rel="stylesheet" href="assets/css/minimal-light.css"><link rel="stylesheet" href="assets/css/custom.css"><link rel="stylesheet" href="assets/css/fresh.css">
 <script>const oldLang=new URLSearchParams(location.search).get('lang');if(oldLang==='en'||oldLang==='zh')location.replace(oldLang+'.html');</script>
 </head><body><a class="skip" href="#main">{{ site.labels.skip | escape }}</a>
