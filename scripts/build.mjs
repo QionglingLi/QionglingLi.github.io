@@ -61,13 +61,17 @@ export async function build(root = projectRoot, output = path.join(root, 'dist')
         return '<h2 id="'+id+'">'+block.title+'</h2>'+marked.parse(block.body.replace('{{ publications }}',groupedPapers).replace('{{ team }}',renderTeam(language)));
       }).join('') + (page==='home' ? renderResearch(language) : '');
       const site = {...profile, ...localized, lang:language==='zh'?'zh-CN':'en'};
-      const html=await engine.parseAndRender(template,{site,content,language,page,navigation,visitor_map_html:visitorMapHtml,page_title:names[index],zh_url:filenameFor(page,'zh'),en_url:filenameFor(page,'en')});
+      const html=await engine.parseAndRender(template,{site,content,language,page,navigation,canonical_url:"https://qionglingli.github.io/"+(page==='home'&&language==='zh'?'':filenameFor(page)),visitor_map_html:visitorMapHtml,page_title:names[index],zh_url:filenameFor(page,'zh'),en_url:filenameFor(page,'en')});
       const filename=filenameFor(page);
       await fs.writeFile(path.join(output,filename),html);
       results.push(filename);
       if(language==='zh' && page==='home') await fs.writeFile(path.join(output,'index.html'),html);
     }
   }
+  const origin='https://qionglingli.github.io/';
+  const urls=results.map(file=>origin+(file==='zh.html'?'':file));
+  await fs.writeFile(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
+  await fs.writeFile(path.join(output,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: '+origin+'sitemap.xml\n');
   return results;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
